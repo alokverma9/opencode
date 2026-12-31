@@ -298,7 +298,7 @@ fn sanitize(y: f32) -> f32 {
 /// side/bottom viewport that stays mounted at zero extent while narrow.
 fn scroll_key(session_id: &str, mobile: bool) -> String {
     let suffix = if mobile { ":mobile" } else { "" };
-    format!("plugin-{PLUGIN_ID}-{PANEL_ID}/panel-body/js:{PLUGIN_ID}:panel:{PANEL_ID}:{session_id}:{suffix}/{LIST_KEY}")
+    format!("plugin-{PLUGIN_ID}-{PANEL_ID}/panel-body/js:{PLUGIN_ID}:panel:{PANEL_ID}:{session_id}:{suffix}/{LIST_KEY}-scroll-area/{LIST_KEY}")
 }
 
 impl MediaScroll {

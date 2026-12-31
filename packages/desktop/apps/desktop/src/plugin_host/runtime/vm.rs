@@ -102,11 +102,29 @@ pub fn options(half: Rc<Half>) -> ScriptOptions {
             console::push(&log_half.id, level, line)
         });
     if kind == Kind::Window {
+        options = options.scroll_wrap(scroll_wrap);
         for node in ui::nodes::all() {
             options = options.node(node);
         }
     }
     options
+}
+
+fn scroll_wrap(viewport: rune::El, (scroll_x, scroll_y): (bool, bool), dark: bool) -> rune::El {
+    use rune_kit::ScrollBar as _;
+
+    let p = crate::palette::pal(dark);
+    let bar = opencode_ui::scroller::native_bar(&p);
+    let bar = if rune::system_scroll_bars() == rune::ScrollBars::Always {
+        bar.always_visible()
+    } else {
+        bar
+    };
+    match (scroll_x, scroll_y) {
+        (true, true) => viewport.scroll_bars_xy_styled(bar, bar.horizontal()),
+        (true, false) => viewport.scroll_bar_styled(bar.horizontal()),
+        (false, _) => viewport.scroll_bar_styled(bar),
+    }
 }
 
 fn setup(host: &mut Host<'_>, half: &Rc<Half>) -> JsResult<()> {
